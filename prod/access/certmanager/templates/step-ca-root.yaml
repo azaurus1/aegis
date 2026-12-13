@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: step-ca-root
+  namespace: cert-manager
+data:
+  ca.crt: |
+    -----BEGIN CERTIFICATE-----
+    # paste contents of /etc/step-ca/certs/root_ca.crt here
+    -----END CERTIFICATE-----
