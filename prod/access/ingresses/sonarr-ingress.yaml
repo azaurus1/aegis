@@ -4,16 +4,22 @@ metadata:
   name: sonarr-ingress
   namespace: default
   annotations:
-    kubernetes.io/ingress.class: traefik
+    cert-manager.io/cluster-issuer: step-ca-acme
+    cert-manager.io/renew-before: 8h
 spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - sonarr.narrows
+      secretName: sonarr-narrows-tls
   rules:
-  - host: sonarr.azaurus.dev
-    http:
-      paths:
-      - path: /
-        pathType: Prefix
-        backend:
-          service:
-            name: apps-sonarr-prod
-            port:
-              number: 80
+    - host: sonarr.narrows
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: apps-sonarr-prod
+                port:
+                  number: 80
