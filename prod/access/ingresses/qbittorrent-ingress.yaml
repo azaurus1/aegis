@@ -4,16 +4,22 @@ metadata:
   name: qbittorrent-ingress
   namespace: default
   annotations:
-    kubernetes.io/ingress.class: traefik
+    cert-manager.io/cluster-issuer: step-ca-acme
+    cert-manager.io/renew-before: 8h
 spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - qbittorrent.narrows
+      secretName: qbittorrent-narrows-tls
   rules:
-  - host: qbittorrent.azaurus.dev
-    http:
-      paths:
-      - path: /
-        pathType: Prefix
-        backend:
-          service:
-            name: apps-qbittorrent-prod
-            port:
-              number: 8080
+    - host: qbittorrent.narrows
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: apps-qbittorrent-prod
+                port:
+                  number: 8080
