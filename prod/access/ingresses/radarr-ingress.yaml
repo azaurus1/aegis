@@ -4,16 +4,22 @@ metadata:
   name: radarr-ingress
   namespace: default
   annotations:
-    kubernetes.io/ingress.class: traefik
+    cert-manager.io/cluster-issuer: step-ca-acme
+    cert-manager.io/renew-before: 8h
 spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - radarr.narrows
+      secretName: radarr-narrows-tls
   rules:
-  - host: radarr.azaurus.dev
-    http:
-      paths:
-      - path: /
-        pathType: Prefix
-        backend:
-          service:
-            name: apps-radarr-prod
-            port:
-              number: 80
+    - host: radarr.narrows
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: apps-radarr-prod
+                port:
+                  number: 80
