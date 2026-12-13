@@ -1,0 +1,11 @@
+cert-manager:
+  crds:
+    enabled: true
+  volumes:
+    - name: step-ca-root
+      configMap:
+        name: step-ca-root
+  volumeMounts:
+    - name: step-ca-root
+      mountPath: /etc/ssl/certs/step-ca-root.crt
+      subPath: ca.crt

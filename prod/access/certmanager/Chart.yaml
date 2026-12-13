@@ -1,0 +1,10 @@
+apiVersion: v2
+name: cert-manager
+description: Wrapper chart for cert-manager wired to step-ca
+type: application
+version: 1.0.0
+appVersion: "v1.21.3"
+dependencies:
+  - name: cert-manager
+    version: v1.21.3
+    repository: oci://quay.io/jetstack/charts
