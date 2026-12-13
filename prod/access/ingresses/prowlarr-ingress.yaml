@@ -4,16 +4,22 @@ metadata:
   name: prowlarr-ingress
   namespace: default
   annotations:
-    kubernetes.io/ingress.class: traefik
+    cert-manager.io/cluster-issuer: step-ca-acme
+    cert-manager.io/renew-before: 8h
 spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - prowlarr.narrows
+      secretName: prowlarr-narrows-tls
   rules:
-  - host: prowlarr.azaurus.dev
-    http:
-      paths:
-      - path: /
-        pathType: Prefix
-        backend:
-          service:
-            name: apps-prowlarr-prod
-            port:
-              number: 9696
+    - host: prowlarr.narrows
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: apps-prowlarr-prod
+                port:
+                  number: 9696
